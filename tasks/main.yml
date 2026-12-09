@@ -8,11 +8,11 @@
 
 - name: Include Debian tasks
   ansible.builtin.include_tasks: debian.yml
-  when: ansible_distribution == "Debian" and zfs_install_update
+  when: ansible_facts['distribution'] == "Debian" and zfs_install_update
 
 - name: Include Ubuntu tasks
   ansible.builtin.include_tasks: ubuntu.yml
-  when: ansible_distribution == "Ubuntu" and zfs_install_update
+  when: ansible_facts['distribution'] == "Ubuntu" and zfs_install_update
 
 - name: Include encryption keys tasks
   ansible.builtin.include_tasks: encryption_keys.yml

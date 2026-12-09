@@ -2,7 +2,7 @@
 
 - name: Debian | Set default_debian_distribution
   ansible.builtin.set_fact:
-    default_debian_distribution: "{{ ansible_distribution_release }}"
+    default_debian_distribution: "{{ ansible_facts['distribution_release'] }}"
   when: default_debian_distribution is not defined
 
 - name: Debian | Install pre-requisites
@@ -23,7 +23,7 @@
       ansible.builtin.apt_repository:
         repo: >-
           deb {{ backports_internal_uri }}
-          {{ ansible_distribution_release }}-backports
+          {{ ansible_facts['distribution_release'] }}-backports
           {{ backports_internal_components }}
         state: present
         update_cache: true
@@ -35,7 +35,7 @@
 - name: Debian | Install ZFS
   ansible.builtin.apt:
     name:
-      - linux-headers-{{ ansible_kernel }}
+      - linux-headers-{{ ansible_facts['kernel'] }}
       - zfsutils-linux
       - zfs-dkms
     state: present
