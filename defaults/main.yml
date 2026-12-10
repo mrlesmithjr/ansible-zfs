@@ -124,13 +124,13 @@ zfs_performance_tuning:
     value: 5
   - param: zfs_arc_max
     # 1/2 total system memory
-    value: "{{ (ansible_memtotal_mb | int * 1024 * 1024 * 0.5) | round | int }}"
+    value: "{{ (ansible_facts['memtotal_mb'] | int * 1024 * 1024 * 0.5) | round | int }}"
   - param: zfs_arc_meta_limit
     # 1/4 zfs_arc_max
-    value: "{{ (ansible_memtotal_mb | int * 1024 * 1024 * 0.125) | round | int }}"
+    value: "{{ (ansible_facts['memtotal_mb'] | int * 1024 * 1024 * 0.125) | round | int }}"
   - param: zfs_arc_min
     # 1/2 zfs_arc_meta_limit
-    value: "{{ (ansible_memtotal_mb | int * 1024 * 1024 * 0.0625) | round | int }}"
+    value: "{{ (ansible_facts['memtotal_mb'] | int * 1024 * 1024 * 0.0625) | round | int }}"
 
 # Defines zpool(s) to manage
 zfs_pools: []
