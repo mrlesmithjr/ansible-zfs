@@ -95,7 +95,7 @@ if [ ${problems} -eq 0 ]; then
         break
     fi
 
-    {% if ansible_os_family == "FreeBSD" %}
+    {% if ansible_facts['os_family'] == "FreeBSD" %}
     scrubRawDate=$(/sbin/zpool status $volume | grep scrub | awk '{print $15 $12 $13}')
     scrubDate=$(date -j -f '%Y%b%e-%H%M%S' $scrubRawDate'-000000' +%s)
     {% else %}
