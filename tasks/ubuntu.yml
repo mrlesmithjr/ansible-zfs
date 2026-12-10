@@ -4,32 +4,32 @@
     repo: "{{ zfs_ubuntu_ppa }}"
     state: present
   when: >
-    ansible_distribution_version <= '14.04'
+    ansible_facts['distribution_version'] <= '14.04'
 
-- name: Ubuntu | Install ZFS ({{ ansible_distribution_version }} <= 14.04)
+- name: Ubuntu | Install ZFS ({{ ansible_facts['distribution_version'] }} <= 14.04)
   ansible.builtin.apt:
     name: ubuntu-zfs
     state: present
   when: >
-    ansible_distribution_version <= '14.04'
+    ansible_facts['distribution_version'] <= '14.04'
 
 - name: >-
     Ubuntu | Ensure Ubuntu universe repo is enabled
-    ({{ ansible_distribution_version }} >= 16.04)
+    ({{ ansible_facts['distribution_version'] }} >= 16.04)
   ansible.builtin.apt_repository:
     repo: >-
       deb {{ ubuntu_apt_repository }}
-      {{ ansible_distribution_release | lower }} universe
+      {{ ansible_facts['distribution_release'] | lower }} universe
     state: present
   when: >
-    ansible_distribution_version >= '16.04'
+    ansible_facts['distribution_version'] >= '16.04'
 
-- name: Ubuntu | Install ZFS ({{ ansible_distribution_version }} >= 16.04)
+- name: Ubuntu | Install ZFS ({{ ansible_facts['distribution_version'] }} >= 16.04)
   ansible.builtin.apt:
     name: zfsutils-linux
     state: present
   when: >
-    ansible_distribution_version >= '16.04'
+    ansible_facts['distribution_version'] >= '16.04'
 
 - name: Ubuntu | Enable ZFS module
   community.general.modprobe:
